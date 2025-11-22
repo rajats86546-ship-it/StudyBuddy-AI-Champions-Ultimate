@@ -1,0 +1,86 @@
+
+Prompt:
+
+Create a single-file Student Study Companion Web App called "StudyBuddy AI - Champions Ultimate" using HTML, React (CDN), Tailwind CSS (CDN), and Babel (Standalone). The app must be contained entirely within one .html file for easy deployment.
+
+Technical Requirements:
+
+Storage: Use localStorage to persist the user's Name, XP (Experience Points), and Chat History so data is not lost on refresh.
+
+Navigation: Implement client-side routing state (activeTab). Handle the browser's Back Button so that pressing "Back" returns the user to the Dashboard instead of closing the website.
+
+UI/Design Requirements:
+
+Theme: Modern Glassmorphism aesthetic with soft gradients (Indigo/Purple/White), rounded corners, and blur effects.
+
+Animations: Smooth fade-ins, slide-ups, pulse effects for the logo, and a 3D flip animation for flashcards.
+
+Responsive: Fully optimized for both mobile and desktop.
+
+Branding: Include a gold/amber badge in the header labeled "J&K Champions".
+
+Core Features:
+
+Splash Screen & Login:
+
+Show a "StudyBuddy" logo animation on load.
+
+Ask for the user's Name if not saved.
+
+Dashboard (Home):
+
+Welcome message with the user's name.
+
+Stats: Streak counter, Quizzes taken, and a dynamic "Tip of the Day".
+
+Quick Actions: Large buttons to jump to key features.
+
+AI Tutor (Chat):
+
+A chat interface to ask study questions.
+
+Smart Suggestions: After the AI replies, generate 3 clickable "Follow-up Question" chips based on the conversation context.
+
+Text-to-Speech: Add a speaker icon next to AI messages to read the text aloud using the browser's Speech Synthesis API.
+
+PDF Quiz Generator:
+
+Allow the user to upload a PDF document.
+
+Extract text from the PDF using pdf.js.
+
+Question Count: specific buttons to select the number of questions (5, 10, 20, 30, 40, 50, 100).
+
+Strict Mode: The AI must generate questions strictly and exclusively from the uploaded PDF content.
+
+Quiz UI: Interactive multiple-choice interface with immediate feedback (Green/Red) and a score summary screen.
+
+AI Translator:
+
+A tool to translate text into different languages (Spanish, French, German, Hindi, etc.) using the AI.
+
+Flashcard Maker:
+
+User enters a topic.
+
+AI generates 10 unique flashcards (Front/Back).
+
+UI: A 3D clickable card that flips to reveal the answer.
+
+Focus Timer (Pomodoro):
+
+A 25-minute timer with a "Breathing" visual animation.
+
+Award XP and trigger a Confetti animation upon completion.
+
+Gamification:
+
+Award XP for completing actions (sending messages, finishing quizzes, studying).
+
+Display the XP counter prominently in the header.
+
+Specific Instructions:
+
+Ensure the PDF Quiz generator uses a large context window to read the document.
+
+Ensure the layout handles scrolling correctly on mobile devices (using dvh units where necessary).
