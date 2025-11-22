@@ -144,7 +144,16 @@ export async function generateFlashcards(topic: string): Promise<{
   try {
     const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
 
-    const prompt = `Generate 10 flashcards for the topic: "${topic}". Each flashcard should have a question on the front and answer on the back. Return a JSON object with the structure: { "topic": "${topic}", "cards": [{ "id": "card-1", "front": "question", "back": "answer" }, ...] }. Focus on key concepts and definitions.`;
+    const prompt = `Generate exactly 10 flashcards for the topic: "${topic}". 
+    Return ONLY valid JSON in this exact format, with no other text:
+    {
+      "topic": "${topic}",
+      "cards": [
+        {"front": "question or term here", "back": "answer or definition here"},
+        {"front": "question or term here", "back": "answer or definition here"}
+      ]
+    }
+    Create flashcards that test key concepts and definitions. Ensure every card has both a "front" and "back" field with non-empty content.`;
 
     const result = await model.generateContent(prompt);
     const responseText = result.response.text();
@@ -157,7 +166,8 @@ export async function generateFlashcards(topic: string): Promise<{
       topic: parsed.topic || topic,
       cards:
         parsed.cards?.map((c: any, idx: number) => ({
-          ...c,
+          front: c.front || c.question || "",
+          back: c.back || c.answer || "",
           id: `card-${idx}-${Date.now()}`,
         })) || [],
     };
