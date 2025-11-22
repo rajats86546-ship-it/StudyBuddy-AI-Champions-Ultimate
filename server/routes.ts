@@ -1,12 +1,13 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { chatWithAI, translateText, generateQuiz, generateFlashcards } from "./lib/openai";
+import { chatWithAI, translateText, generateQuiz, generateFlashcards, generateTopicQuiz } from "./lib/openai";
 import {
   chatMessageSchema,
   translateSchema,
   generateQuizSchema,
   generateFlashcardsSchema,
+  generateTopicQuizSchema,
 } from "@shared/schema";
 import { z } from "zod";
 
@@ -74,6 +75,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
         res.status(400).json({ error: "Invalid request data" });
       } else {
         res.status(500).json({ error: "Failed to generate flashcards" });
+      }
+    }
+  });
+
+  // Topic quiz generation endpoint
+  app.post("/api/quiz/topic", async (req, res) => {
+    try {
+      const data = generateTopicQuizSchema.parse(req.body);
+      const quiz = await generateTopicQuiz(data.topic, data.difficulty, data.category, data.questionCount);
+      res.json(quiz);
+    } catch (error) {
+      console.error("Topic quiz generation error:", error);
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ error: "Invalid request data" });
+      } else {
+        res.status(500).json({ error: "Failed to generate topic quiz" });
       }
     }
   });

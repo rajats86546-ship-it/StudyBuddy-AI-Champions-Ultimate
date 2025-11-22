@@ -43,6 +43,13 @@ export default function Dashboard() {
       path: "/chat",
     },
     {
+      icon: Brain,
+      title: "Topic Quiz",
+      description: "AI quizzes on any topic",
+      color: "from-purple-600 to-pink-600",
+      path: "/topic-quiz",
+    },
+    {
       icon: FileText,
       title: "PDF Quiz",
       description: "Generate quizzes from PDFs",

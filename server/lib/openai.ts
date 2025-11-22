@@ -132,3 +132,47 @@ export async function generateFlashcards(
       })) || [],
   };
 }
+
+export async function generateTopicQuiz(
+  topic: string,
+  difficulty: string,
+  category: string,
+  questionCount: number
+): Promise<{
+  questions: Array<{
+    id: string;
+    question: string;
+    options: string[];
+    correctAnswer: number;
+  }>;
+}> {
+  const difficultyDescriptions = {
+    easy: "beginner-friendly with straightforward questions",
+    medium: "intermediate difficulty with moderately challenging questions",
+    hard: "advanced difficulty with complex, thought-provoking questions"
+  };
+
+  const completion = await openai.chat.completions.create({
+    model: "gpt-5",
+    messages: [
+      {
+        role: "system",
+        content: `You are an expert quiz generator. Create ${questionCount} ${difficultyDescriptions[difficulty as keyof typeof difficultyDescriptions]} about ${topic} in the ${category} category. Each question should have exactly 4 options with one correct answer. Make the questions engaging, educational, and appropriate for the ${difficulty} level. Return a JSON object with a 'questions' array. Each question should have: id (string), question (string), options (array of 4 strings), and correctAnswer (number 0-3 indicating the correct option index).`,
+      },
+      {
+        role: "user",
+        content: `Generate ${questionCount} ${difficulty} difficulty quiz questions about "${topic}" in the ${category} category.`,
+      },
+    ],
+    response_format: { type: "json_object" },
+  });
+
+  const result = JSON.parse(completion.choices[0].message.content || "{}");
+  return {
+    questions:
+      result.questions?.slice(0, questionCount).map((q: any, idx: number) => ({
+        ...q,
+        id: `q-${idx}-${Date.now()}`,
+      })) || [],
+  };
+}

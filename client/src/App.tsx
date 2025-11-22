@@ -10,6 +10,7 @@ import Splash from "@/pages/Splash";
 import Dashboard from "@/pages/Dashboard";
 import Chat from "@/pages/Chat";
 import Quiz from "@/pages/Quiz";
+import TopicQuiz from "@/pages/TopicQuiz";
 import Translate from "@/pages/Translate";
 import Flashcards from "@/pages/Flashcards";
 import Timer from "@/pages/Timer";
@@ -53,6 +54,7 @@ function MainApp() {
             <Route path="/" component={Dashboard} />
             <Route path="/chat" component={Chat} />
             <Route path="/quiz" component={Quiz} />
+            <Route path="/topic-quiz" component={TopicQuiz} />
             <Route path="/translate" component={Translate} />
             <Route path="/flashcards" component={Flashcards} />
             <Route path="/timer" component={Timer} />

@@ -75,11 +75,19 @@ export const generateFlashcardsSchema = z.object({
   topic: z.string().min(3, "Topic must be at least 3 characters"),
 });
 
+export const generateTopicQuizSchema = z.object({
+  topic: z.string().min(3, "Topic must be at least 3 characters"),
+  difficulty: z.enum(["easy", "medium", "hard"]),
+  category: z.enum(["science", "history", "literature", "mathematics", "geography", "technology", "general"]),
+  questionCount: z.number().int().min(5).max(20),
+});
+
 // Export types
 export type ChatMessageInput = z.infer<typeof chatMessageSchema>;
 export type TranslateInput = z.infer<typeof translateSchema>;
 export type GenerateQuizInput = z.infer<typeof generateQuizSchema>;
 export type GenerateFlashcardsInput = z.infer<typeof generateFlashcardsSchema>;
+export type GenerateTopicQuizInput = z.infer<typeof generateTopicQuizSchema>;
 
 // Keep original user schema for potential future use
 import { sql } from "drizzle-orm";
