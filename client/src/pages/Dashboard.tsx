@@ -251,26 +251,6 @@ export default function Dashboard() {
         </Card>
       </div>
 
-      <div className="animate-slide-up" style={{ animationDelay: "200ms" }}>
-        <h3 className="text-xl font-semibold mb-4">Quick Actions</h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {quickActions.map((action) => (
-            <Button
-              key={action.path}
-              data-testid={`button-${action.path.slice(1)}`}
-              onClick={() => handleNavigate(action.path)}
-              className="h-auto p-0 overflow-hidden hover-elevate active-elevate-2"
-              variant="outline"
-            >
-              <div className={`w-full p-6 bg-gradient-to-br ${action.color} text-left`}>
-                <action.icon className="w-8 h-8 text-white mb-3" />
-                <h4 className="text-lg font-semibold text-white mb-1">{action.title}</h4>
-                <p className="text-sm text-white/80">{action.description}</p>
-              </div>
-            </Button>
-          ))}
-        </div>
-      </div>
     </div>
   );
 }
