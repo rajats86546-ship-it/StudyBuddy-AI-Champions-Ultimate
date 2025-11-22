@@ -181,10 +181,7 @@ export default function Flashcards() {
               </p>
               <p className="text-sm text-muted-foreground mt-8">Click to flip</p>
             </div>
-            <div
-              className={isFlipped ? "block" : "hidden"}
-              style={{ transform: "rotateY(180deg)" }}
-            >
+            <div className={isFlipped ? "block" : "hidden"}>
               <p className="text-xs text-muted-foreground uppercase tracking-wide mb-4">Back</p>
               <p className="text-xl" data-testid="text-back">
                 {card.back}
