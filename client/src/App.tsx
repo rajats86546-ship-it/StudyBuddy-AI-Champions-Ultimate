@@ -14,6 +14,7 @@ import TopicQuiz from "@/pages/TopicQuiz";
 import Translate from "@/pages/Translate";
 import Flashcards from "@/pages/Flashcards";
 import Timer from "@/pages/Timer";
+import ProjectIdeas from "@/pages/ProjectIdeas";
 import { localStorageManager } from "@/lib/localStorage";
 
 function MainApp() {
@@ -58,6 +59,7 @@ function MainApp() {
             <Route path="/translate" component={Translate} />
             <Route path="/flashcards" component={Flashcards} />
             <Route path="/timer" component={Timer} />
+            <Route path="/projects" component={ProjectIdeas} />
             <Route>
               <Dashboard />
             </Route>

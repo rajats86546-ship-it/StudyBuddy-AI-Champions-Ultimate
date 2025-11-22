@@ -18,7 +18,8 @@ import {
   Star,
   CheckCircle2,
   Award,
-  Rocket
+  Rocket,
+  Lightbulb as IdeaIcon
 } from "lucide-react";
 
 const TIPS = [
@@ -95,6 +96,13 @@ export default function Dashboard() {
       description: "25-min Pomodoro sessions",
       color: "from-indigo-500 to-purple-500",
       path: "/timer",
+    },
+    {
+      icon: IdeaIcon,
+      title: "Project Ideas",
+      description: "Generate project ideas",
+      color: "from-yellow-500 to-orange-500",
+      path: "/projects",
     },
   ];
 

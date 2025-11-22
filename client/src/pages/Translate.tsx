@@ -46,7 +46,7 @@ export default function Translate() {
     },
   });
 
-  const handleTranslate = () => {
+  const handleTranslate = async () => {
     if (!sourceText.trim()) {
       toast({
         title: "Empty text",
@@ -55,7 +55,11 @@ export default function Translate() {
       });
       return;
     }
-    translateMutation.mutate();
+    try {
+      await translateMutation.mutateAsync();
+    } catch (error) {
+      console.error("Translation failed:", error);
+    }
   };
 
   return (

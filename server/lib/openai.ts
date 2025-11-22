@@ -176,3 +176,40 @@ export async function generateTopicQuiz(
       })) || [],
   };
 }
+
+export async function generateProjectIdeas(
+  topic: string,
+  difficulty: string
+): Promise<{
+  projects: Array<{
+    id: string;
+    title: string;
+    description: string;
+    skills: string[];
+    difficulty: string;
+  }>;
+}> {
+  const completion = await openai.chat.completions.create({
+    model: "gpt-5",
+    messages: [
+      {
+        role: "system",
+        content: `You are a project idea generator for students. Generate 5 creative ${difficulty} project ideas based on the given topic. Each project should be practical, educational, and suitable for students to learn and build. Return a JSON object with a 'projects' array. Each project should have: id (string), title (string), description (string - 2-3 sentences), skills (array of 3-4 key skills to learn), and difficulty (string).`,
+      },
+      {
+        role: "user",
+        content: `Generate 5 ${difficulty} difficulty project ideas about "${topic}"`,
+      },
+    ],
+    response_format: { type: "json_object" },
+  });
+
+  const result = JSON.parse(completion.choices[0].message.content || "{}");
+  return {
+    projects:
+      result.projects?.slice(0, 5).map((p: any, idx: number) => ({
+        ...p,
+        id: `proj-${idx}-${Date.now()}`,
+      })) || [],
+  };
+}
