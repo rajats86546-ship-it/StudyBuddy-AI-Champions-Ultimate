@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import { motion } from "framer-motion";
 import { useMutation } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -89,7 +90,12 @@ export default function Chat() {
   };
 
   return (
-    <div className="flex flex-col h-full">
+    <motion.div
+      className="flex flex-col h-full"
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5 }}
+    >
       <div className="mb-4 pb-4 border-b border-primary/20">
         <div className="flex items-center justify-between">
           <div className="space-y-1">
@@ -123,10 +129,13 @@ export default function Chat() {
           </div>
         )}
 
-        {messages.map((message) => (
-          <div
+        {messages.map((message, idx) => (
+          <motion.div
             key={message.id}
-            className={`flex ${message.role === "user" ? "justify-end" : "justify-start"} animate-slide-up`}
+            className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: idx * 0.1, duration: 0.3 }}
           >
             <div
               className={`max-w-[80%] rounded-2xl p-4 ${
@@ -175,7 +184,7 @@ export default function Chat() {
                 </div>
               )}
             </div>
-          </div>
+          </motion.div>
         ))}
 
         {chatMutation.isPending && (
@@ -220,6 +229,6 @@ export default function Chat() {
           </Button>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }

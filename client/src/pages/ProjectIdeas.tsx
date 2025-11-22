@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { useMutation } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -63,7 +64,12 @@ export default function ProjectIdeas() {
   };
 
   return (
-    <div className="max-w-6xl mx-auto">
+    <motion.div
+      className="max-w-6xl mx-auto"
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5 }}
+    >
       <div className="mb-6 pb-4 border-b border-primary/20">
         <h2 className="text-3xl font-bold mb-2 bg-gradient-to-r from-yellow-600 to-orange-600 bg-clip-text text-transparent flex items-center gap-2">
           <div className="p-2 bg-gradient-to-br from-yellow-600 to-orange-600 rounded-xl">
@@ -204,6 +210,6 @@ export default function ProjectIdeas() {
           </div>
         </div>
       )}
-    </div>
+    </motion.div>
   );
 }

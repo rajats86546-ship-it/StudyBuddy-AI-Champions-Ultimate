@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { useLocation } from "wouter";
 import { useUser } from "@/contexts/UserContext";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -107,7 +108,12 @@ export default function Dashboard() {
   ];
 
   return (
-    <div className="space-y-6">
+    <motion.div
+      className="space-y-6"
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5 }}
+    >
       <div className="animate-slide-up">
         <h2 className="text-3xl font-bold text-foreground mb-2">
           Welcome back, {userProgress?.name}!
@@ -271,6 +277,6 @@ export default function Dashboard() {
           ))}
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }

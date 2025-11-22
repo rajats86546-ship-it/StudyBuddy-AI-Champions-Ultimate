@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
@@ -83,7 +84,12 @@ export default function Timer() {
   const progress = ((POMODORO_DURATION - timeLeft) / POMODORO_DURATION) * 100;
 
   return (
-    <div className="max-w-2xl mx-auto">
+    <motion.div
+      className="max-w-2xl mx-auto"
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5 }}
+    >
       <div className="mb-6 pb-4 border-b border-primary/20">
         <h2 className="text-3xl font-bold mb-2 bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent flex items-center gap-2">
           <div className="p-2 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-xl">
@@ -180,6 +186,6 @@ export default function Timer() {
           <li>Build your focus muscle through consistent practice</li>
         </ul>
       </div>
-    </div>
+    </motion.div>
   );
 }

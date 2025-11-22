@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { useMutation } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -132,7 +133,12 @@ export default function Flashcards() {
   const card = flashcardSet.cards[currentCard];
 
   return (
-    <div className="max-w-3xl mx-auto">
+    <motion.div
+      className="max-w-3xl mx-auto"
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5 }}
+    >
       <div className="mb-6 pb-4 border-b border-primary/20">
         <div className="flex items-center justify-between">
           <div>
@@ -214,6 +220,6 @@ export default function Flashcards() {
           <ChevronRight className="w-5 h-5 ml-2" />
         </Button>
       </div>
-    </div>
+    </motion.div>
   );
 }
