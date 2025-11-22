@@ -161,35 +161,49 @@ export default function Flashcards() {
         </div>
       </div>
 
-      <div className="perspective-1000 mb-6">
-        <Card
+      <div className="mb-6 perspective" style={{ perspective: "1000px" }}>
+        <div
           data-testid="card-flashcard"
           onClick={handleFlip}
-          className={`cursor-pointer transition-all duration-500 transform hover:scale-105 min-h-[400px] flex items-center justify-center ${
-            isFlipped ? "rotate-y-180" : ""
-          }`}
+          className="relative w-full min-h-[400px] cursor-pointer transition-transform duration-500 transform hover:scale-105"
           style={{
             transformStyle: "preserve-3d",
             transform: isFlipped ? "rotateY(180deg)" : "rotateY(0deg)",
           }}
         >
-          <CardContent className="pt-12 px-12 text-center" style={{ backfaceVisibility: "hidden" }}>
-            <div className={isFlipped ? "hidden" : "block"}>
-              <p className="text-xs text-muted-foreground uppercase tracking-wide mb-4">Front</p>
-              <p className="text-2xl font-semibold" data-testid="text-front">
+          {/* Front side */}
+          <div
+            className="absolute inset-0 bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 rounded-xl p-8 flex items-center justify-center shadow-lg"
+            style={{
+              backfaceVisibility: "hidden",
+            }}
+          >
+            <div className="text-center">
+              <p className="text-xs text-white/70 uppercase tracking-widest mb-4 font-semibold">Question</p>
+              <p className="text-3xl font-bold text-white mb-6" data-testid="text-front">
                 {card.front}
               </p>
-              <p className="text-sm text-muted-foreground mt-8">Click to flip</p>
+              <p className="text-sm text-white/80">Click to reveal answer</p>
             </div>
-            <div className={isFlipped ? "block" : "hidden"}>
-              <p className="text-xs text-muted-foreground uppercase tracking-wide mb-4">Back</p>
-              <p className="text-xl" data-testid="text-back">
+          </div>
+
+          {/* Back side */}
+          <div
+            className="absolute inset-0 bg-gradient-to-br from-green-500 via-emerald-500 to-teal-500 rounded-xl p-8 flex items-center justify-center shadow-lg"
+            style={{
+              backfaceVisibility: "hidden",
+              transform: "rotateY(180deg)",
+            }}
+          >
+            <div className="text-center">
+              <p className="text-xs text-white/70 uppercase tracking-widest mb-4 font-semibold">Answer</p>
+              <p className="text-2xl font-bold text-white" data-testid="text-back">
                 {card.back}
               </p>
-              <p className="text-sm text-muted-foreground mt-8">Click to flip back</p>
+              <p className="text-sm text-white/80 mt-6">Click to see question</p>
             </div>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
       </div>
 
       <div className="flex items-center justify-center gap-4">
