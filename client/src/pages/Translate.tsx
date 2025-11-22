@@ -60,13 +60,15 @@ export default function Translate() {
 
   return (
     <div className="max-w-6xl mx-auto">
-      <h2 className="text-2xl font-bold mb-2 flex items-center gap-2">
-        <Languages className="w-6 h-6 text-primary" />
-        AI Translator
-      </h2>
-      <p className="text-sm text-muted-foreground mb-6">
-        Translate text into different languages instantly
-      </p>
+      <div className="mb-6 pb-4 border-b border-primary/20">
+        <h2 className="text-3xl font-bold mb-2 bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent flex items-center gap-2">
+          <div className="p-2 bg-gradient-to-br from-green-600 to-emerald-600 rounded-xl">
+            <Languages className="w-5 h-5 text-white" />
+          </div>
+          AI Translator
+        </h2>
+        <p className="text-sm text-muted-foreground">Instantly translate text to any language</p>
+      </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>

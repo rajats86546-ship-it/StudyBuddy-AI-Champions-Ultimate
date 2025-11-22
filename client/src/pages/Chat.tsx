@@ -90,25 +90,29 @@ export default function Chat() {
 
   return (
     <div className="flex flex-col h-full">
-      <div className="flex items-center justify-between mb-4">
-        <div>
-          <h2 className="text-2xl font-bold flex items-center gap-2">
-            <Sparkles className="w-6 h-6 text-primary" />
-            AI Tutor
-          </h2>
-          <p className="text-sm text-muted-foreground">Ask me anything about your studies</p>
+      <div className="mb-4 pb-4 border-b border-primary/20">
+        <div className="flex items-center justify-between">
+          <div className="space-y-1">
+            <h2 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent flex items-center gap-2">
+              <div className="p-2 bg-gradient-to-br from-blue-600 to-cyan-600 rounded-xl">
+                <Sparkles className="w-5 h-5 text-white" />
+              </div>
+              AI Tutor Chat
+            </h2>
+            <p className="text-sm text-muted-foreground">Ask anything, get instant study help</p>
+          </div>
+          {messages.length > 0 && (
+            <Button
+              data-testid="button-clear-chat"
+              variant="outline"
+              size="sm"
+              onClick={handleClear}
+            >
+              <Trash2 className="w-4 h-4 mr-2" />
+              Clear
+            </Button>
+          )}
         </div>
-        {messages.length > 0 && (
-          <Button
-            data-testid="button-clear-chat"
-            variant="outline"
-            size="sm"
-            onClick={handleClear}
-          >
-            <Trash2 className="w-4 h-4 mr-2" />
-            Clear
-          </Button>
-        )}
       </div>
 
       <div className="flex-1 overflow-y-auto space-y-4 mb-4 pr-2">

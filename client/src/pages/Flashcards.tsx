@@ -86,13 +86,15 @@ export default function Flashcards() {
   if (!flashcardSet) {
     return (
       <div className="max-w-2xl mx-auto">
-        <h2 className="text-2xl font-bold mb-2 flex items-center gap-2">
-          <Brain className="w-6 h-6 text-primary" />
-          Flashcard Maker
-        </h2>
-        <p className="text-sm text-muted-foreground mb-6">
-          Generate AI-powered flashcards on any topic
-        </p>
+        <div className="mb-6 pb-4 border-b border-primary/20">
+          <h2 className="text-3xl font-bold mb-2 bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent flex items-center gap-2">
+            <div className="p-2 bg-gradient-to-br from-orange-600 to-red-600 rounded-xl">
+              <Brain className="w-5 h-5 text-white" />
+            </div>
+            Flashcard Maker
+          </h2>
+          <p className="text-sm text-muted-foreground">Generate AI-powered flashcards on any topic</p>
+        </div>
 
         <Card>
           <CardContent className="pt-6">
@@ -131,24 +133,26 @@ export default function Flashcards() {
 
   return (
     <div className="max-w-3xl mx-auto">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h2 className="text-2xl font-bold flex items-center gap-2">
-            <Brain className="w-6 h-6 text-primary" />
-            {flashcardSet.topic}
-          </h2>
-          <p className="text-sm text-muted-foreground">
-            Card {currentCard + 1} of {flashcardSet.cards.length}
-          </p>
+      <div className="mb-6 pb-4 border-b border-primary/20">
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="text-3xl font-bold mb-2 bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent flex items-center gap-2">
+              <div className="p-2 bg-gradient-to-br from-orange-600 to-red-600 rounded-xl">
+                <Brain className="w-5 h-5 text-white" />
+              </div>
+              {flashcardSet.topic}
+            </h2>
+            <p className="text-sm text-muted-foreground">Card {currentCard + 1} of {flashcardSet.cards.length}</p>
+          </div>
+          <Button
+            data-testid="button-new-set"
+            variant="outline"
+            onClick={handleReset}
+          >
+            <RotateCcw className="w-4 h-4 mr-2" />
+            New Topic
+          </Button>
         </div>
-        <Button
-          data-testid="button-new-set"
-          variant="outline"
-          onClick={handleReset}
-        >
-          <RotateCcw className="w-4 h-4 mr-2" />
-          New Topic
-        </Button>
       </div>
 
       <div className="perspective-1000 mb-6">

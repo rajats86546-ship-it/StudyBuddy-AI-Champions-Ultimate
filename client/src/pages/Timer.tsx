@@ -84,13 +84,15 @@ export default function Timer() {
 
   return (
     <div className="max-w-2xl mx-auto">
-      <h2 className="text-2xl font-bold mb-2 flex items-center gap-2">
-        <TimerIcon className="w-6 h-6 text-primary" />
-        Focus Timer
-      </h2>
-      <p className="text-sm text-muted-foreground mb-6">
-        25-minute Pomodoro session for focused studying
-      </p>
+      <div className="mb-6 pb-4 border-b border-primary/20">
+        <h2 className="text-3xl font-bold mb-2 bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent flex items-center gap-2">
+          <div className="p-2 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-xl">
+            <TimerIcon className="w-5 h-5 text-white" />
+          </div>
+          Focus Timer
+        </h2>
+        <p className="text-sm text-muted-foreground">25-minute Pomodoro session for focused studying</p>
+      </div>
 
       <Card className="overflow-hidden">
         <CardContent className="pt-12 pb-12">
