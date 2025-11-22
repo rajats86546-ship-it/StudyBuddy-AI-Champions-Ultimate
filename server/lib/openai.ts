@@ -7,7 +7,7 @@ export async function chatWithAI(
   conversationHistory: Array<{ role: string; content: string }>
 ): Promise<{ response: string; followUpQuestions: string[] }> {
   try {
-    const model = genAI.getGenerativeModel({ model: "gemini-1.5-pro" });
+    const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
 
     const chat = model.startChat({
       history: conversationHistory
@@ -72,7 +72,7 @@ export async function translateText(text: string, targetLanguage: string): Promi
   };
 
   try {
-    const model = genAI.getGenerativeModel({ model: "gemini-1.5-pro" });
+    const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
 
     const prompt = `You are a professional translator. Translate the given text to ${languageNames[targetLanguage] || targetLanguage}. Provide only the translation without any explanations.
 
@@ -108,7 +108,7 @@ export async function generateQuiz(
   }>;
 }> {
   try {
-    const model = genAI.getGenerativeModel({ model: "gemini-1.5-pro" });
+    const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
 
     const prompt = `You are a quiz generator. Based STRICTLY on the provided PDF text content, generate ${questionCount} multiple-choice questions. Each question should have 4 options with one correct answer. IMPORTANT: Generate questions ONLY from the content provided - do not use external knowledge. Return a JSON object with a 'questions' array. Each question should have: id (string), question (string), options (array of 4 strings), and correctAnswer (number 0-3 indicating the correct option index).
 
@@ -142,7 +142,7 @@ export async function generateFlashcards(topic: string): Promise<{
   cards: Array<{ id: string; front: string; back: string }>;
 }> {
   try {
-    const model = genAI.getGenerativeModel({ model: "gemini-1.5-pro" });
+    const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
 
     const prompt = `Generate 10 flashcards for the topic: "${topic}". Each flashcard should have a question on the front and answer on the back. Return a JSON object with the structure: { "topic": "${topic}", "cards": [{ "id": "card-1", "front": "question", "back": "answer" }, ...] }. Focus on key concepts and definitions.`;
 
@@ -187,7 +187,7 @@ export async function generateTopicQuiz(
   };
 
   try {
-    const model = genAI.getGenerativeModel({ model: "gemini-1.5-pro" });
+    const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
 
     const prompt = `You are an expert quiz generator. Create ${questionCount} ${difficultyDescriptions[difficulty as keyof typeof difficultyDescriptions]} about ${topic} in the ${category} category. Each question should have exactly 4 options with one correct answer. Make the questions engaging, educational, and appropriate for the ${difficulty} level. Return a JSON object with a 'questions' array. Each question should have: id (string), question (string), options (array of 4 strings), and correctAnswer (number 0-3 indicating the correct option index).`;
 
@@ -324,7 +324,7 @@ export async function generateProjectIdeas(
   };
 
   try {
-    const model = genAI.getGenerativeModel({ model: "gemini-1.5-pro" });
+    const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
 
     const prompt = `You are a project idea generator for students. Generate 5 creative ${difficulty} project ideas based on the given topic: "${topic}". Each project should be practical, educational, and suitable for students to learn and build. Return a JSON object with a 'projects' array. Each project should have: id (string), title (string), description (string - 2-3 sentences), skills (array of 3-4 key skills to learn), and difficulty (string).`;
 
